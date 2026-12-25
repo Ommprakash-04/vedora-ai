@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #09090F;
+    color: #F8FAFC;
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #09090F;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #27213B;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9333EA;
+  }
+}
+
+@layer utilities {
+  .vidora-card {
+    background: linear-gradient(180deg, rgba(23, 19, 35, 0.95) 0%, rgba(18, 15, 29, 0.95) 100%);
+    border: 1px solid rgba(192, 132, 252, 0.14);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .vidora-card-hover {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .vidora-card-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(192, 132, 252, 0.35);
+    box-shadow: 0 0 32px rgba(147, 51, 234, 0.2);
+  }
+
+  .vidora-btn-primary {
+    background: linear-gradient(135deg, #9333EA 0%, #A855F7 55%, #C084FC 100%);
+    color: #F8FAFC;
+    box-shadow: 0 0 24px rgba(147, 51, 234, 0.4);
+    transition: all 0.2s ease;
+  }
+
+  .vidora-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: 0 0 34px rgba(192, 132, 252, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .vidora-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .vidora-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(192, 132, 252, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(192, 132, 252, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}

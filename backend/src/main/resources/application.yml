@@ -1,0 +1,86 @@
+spring:
+  application:
+    name: vidora-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+vidora:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  supabase:
+    url: ${SUPABASE_URL:}
+    jwt-secret: ${SUPABASE_JWT_SECRET:}
+    service-role-key: ${SUPABASE_SERVICE_ROLE_KEY:}
+    storage-bucket: ${SUPABASE_STORAGE_BUCKET:vidora-assets}
+    signed-url-ttl-seconds: 900
+  ai:
+    active-provider: ${VIDORA_AI_PROVIDER:none}
+    demo-mode-enabled: ${VIDORA_DEMO_MODE_ENABLED:false}
+    replicate:
+      api-token: ${REPLICATE_API_TOKEN:}
+      t2v-model: ${REPLICATE_T2V_MODEL:wavespeedai/wan-2.1-t2v-480p}
+      i2v-model: ${REPLICATE_I2V_MODEL:wavespeedai/wan-2.1-i2v-480p}
+    runway:
+      api-key: ${RUNWAY_API_KEY:}
+      base-url: ${RUNWAY_API_BASE_URL:https://api.dev.runwayml.com/v1}
+    fal:
+      api-key: ${FAL_KEY:}
+      t2v-endpoint: ${FAL_T2V_ENDPOINT:fal-ai/wan/v2.1/text-to-video}
+      i2v-endpoint: ${FAL_I2V_ENDPOINT:fal-ai/wan/v2.1/image-to-video}
+    huggingface:
+      api-token: ${HF_TOKEN:}
+      t2v-endpoint: ${HF_T2V_ENDPOINT:fal-ai/fal-ai/wan-t2v}
+      i2v-endpoint: ${HF_I2V_ENDPOINT:fal-ai/fal-ai/wan-i2v}
+    opensource:
+      endpoint: ${VIDORA_OPENSOURCE_ENDPOINT:}
+      api-key: ${VIDORA_OPENSOURCE_API_KEY:}
+  ffmpeg:
+    mode: ${VIDORA_FFMPEG_MODE:local}
+    worker-url: ${VIDORA_WORKER_URL:http://localhost:8081}
+    worker-shared-secret: ${VIDORA_WORKER_SHARED_SECRET:dev-worker-secret}
+    binary: ${VIDORA_FFMPEG_BINARY:ffmpeg}
+    probe-binary: ${VIDORA_FFPROBE_BINARY:ffprobe}
+    timeout-seconds: ${VIDORA_FFMPEG_TIMEOUT_SECONDS:120}
+    max-output-size-mb: ${VIDORA_MAX_OUTPUT_SIZE_MB:250}
+  queue:
+    poll-interval-ms: 1500
+    job-timeout-seconds: 600
+    max-attempts: 3
+    worker-id: ${HOSTNAME:vidora-backend-1}
+  storage:
+    local-dev-dir: ${VIDORA_LOCAL_STORAGE_DIR:./storage-dev}
+    asset-retention-days: 14
+  rate-limit:
+    requests-per-minute: 90
+    generation-requests-per-minute: 12

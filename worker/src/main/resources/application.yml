@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: vidora-ffmpeg-worker
+  servlet:
+    multipart:
+      max-file-size: 250MB
+      max-request-size: 260MB
+
+server:
+  port: ${SERVER_PORT:8081}
+
+vidora:
+  worker:
+    shared-secret: ${VIDORA_WORKER_SHARED_SECRET:dev-worker-secret}
+    ffmpeg-binary: ${VIDORA_FFMPEG_BINARY:ffmpeg}
+    ffprobe-binary: ${VIDORA_FFPROBE_BINARY:ffprobe}
+    timeout-seconds: ${VIDORA_FFMPEG_TIMEOUT_SECONDS:120}
+    max-output-size-mb: ${VIDORA_MAX_OUTPUT_SIZE_MB:250}
+    temp-dir: ${VIDORA_TEMP_DIR:./tmp/vidora-worker}

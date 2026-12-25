@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:mem:vidora_dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH}
+    driver-class-name: ${DATABASE_DRIVER:org.h2.Driver}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: ${HIBERNATE_DDL_AUTO:update}
+
+vidora:
+  ai:
+    demo-mode-enabled: ${VIDORA_DEMO_MODE_ENABLED:true}
+  supabase:
+    jwt-secret: ${SUPABASE_JWT_SECRET:dev-only-insecure-secret-change-in-production-min-32-chars}
